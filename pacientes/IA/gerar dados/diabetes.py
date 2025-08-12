@@ -55,4 +55,4 @@ df["tem_diabetes"] = df.apply(determinar_diabetes, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_diabetes.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_diabetes.csv", index=False)

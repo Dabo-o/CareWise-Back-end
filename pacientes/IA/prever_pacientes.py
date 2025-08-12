@@ -118,8 +118,8 @@ def gerar_paciente_aleatorio_drc_df():
         "idade",
         "sexo",
         "hipertensao",
-        "pressao_sistolica",
-        "pressao_diastolica",
+        "pas",
+        "pad",
         "diabetes",
         "glicose",
         "uso_de_medicamentos",
@@ -143,8 +143,8 @@ def gerar_paciente_aleatorio_drc_df():
     historico_familiar = int(np.random.rand() < 0.3)
 
     # Pressão com influência de hipertensão
-    pressao_sistolica = np.round(np.clip(np.random.normal(140 if hipertensao else 120, 15), 90, 200), 1)
-    pressao_diastolica = np.round(np.clip(np.random.normal(90 if hipertensao else 75, 10), 60, 120), 1)
+    pas = np.round(np.clip(np.random.normal(140 if hipertensao else 120, 15), 90, 200), 1)
+    pad = np.round(np.clip(np.random.normal(90 if hipertensao else 75, 10), 60, 120), 1)
 
     # Glicose mais alta se tem diabetes
     glicose = np.round(np.random.normal(160 if diabetes else 90, 30), 1)
@@ -166,8 +166,8 @@ def gerar_paciente_aleatorio_drc_df():
         "idade": [idade],
         "sexo": [sexo],
         "hipertensao": [hipertensao],
-        "pressao_sistolica": [pressao_sistolica],
-        "pressao_diastolica": [pressao_diastolica],
+        "pas": [pas],
+        "pad": [pad],
         "diabetes": [diabetes],
         "glicose": [glicose],
         "uso_de_medicamentos": [uso_medicamentos],
@@ -375,7 +375,7 @@ def gerar_paciente_aleatorio_cardiovascular_df():
         "diabetes",
         "atividade_fisica",
         "historico_familiar_cardiovascular",
-        "pressao_sistolica",
+        "pas",
         "colesterol_total",
     ]
     dados = {
@@ -388,7 +388,7 @@ def gerar_paciente_aleatorio_cardiovascular_df():
         "diabetes": [np.random.randint(0, 2)],
         "atividade_fisica": [np.random.randint(0, 2)],
         "historico_familiar_cardiovascular": [np.random.randint(0, 2)],
-        "pressao_sistolica": [round(np.random.uniform(110, 180), 1)],
+        "pas": [round(np.random.uniform(110, 180), 1)],
         "colesterol_total": [round(np.random.uniform(150, 300), 1)],
     }
     return pd.DataFrame(dados, columns=colunas)

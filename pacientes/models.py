@@ -4,8 +4,8 @@ from django.contrib.auth.models import User
 # Create your models here.
 
 class Base(models.Model):
-    criacao = models.DateField(auto_now_add=True),
-    atualizado_em = models.DateField(auto_now=True)
+    criacao = models.DateTimeField(auto_now_add=True)
+    atualizado_em = models.DateTimeField(auto_now=True)
     ativo = models.BooleanField(default=True)
 
 class AcaoUsuario(models.Model):
@@ -30,6 +30,23 @@ class Paciente(Base):
     nome = models.CharField(max_length=30)
     idade = models.IntegerField()   
     sexo = models.CharField()
+
+    imc = models.FloatField()
+    alcool = models.BooleanField()
+    altura_m = models.FloatField()
+    peso_kg = models.FloatField()
+
+    historico_familiar_diabetes = models.BooleanField() 
+    historico_familiar_hipertensao = models.BooleanField() 
+    historico_familiar_asma = models.BooleanField() 
+    historico_familiar_osseo = models.BooleanField() 
+    historico_familiar_obesidade = models.BooleanField() 
+    historico_familiar_renal = models.BooleanField()
+    historico_familiar_cardiovascular = models.BooleanField()
+
+    obeso = models.BooleanField()
+    diabetes = models.BooleanField()
+ 
     fumante = models.BooleanField()
     atividade_fisica = models.BooleanField()
     medico_responsavel = models.ForeignKey("Medico", null=True, blank=True, on_delete=models.SET_NULL)
@@ -42,18 +59,22 @@ class Prontuario(Base):
 class Consultas(Base):
     id_prontuario = models.ForeignKey("Prontuario", null=True, blank=True, on_delete=models.SET_NULL)
     id_medico = models.ForeignKey("Medico", null=True, blank=True, on_delete=models.SET_NULL)
+    diagnostico = models.CharField()
 
-# class Diagnostico(Base):
-#     id_exame = models.ForeignKey("Prontuario", null=True, blank=True, on_delete=models.SET_NULL)
-#     id_consulta = models.ForeignKey("Prontuario", null=True, blank=True, on_delete=models.SET_NULL)
-#     id_paciente = models.ForeignKey("Prontuario", null=True, blank=True, on_delete=models.SET_NULL)
-#     tipo_exame = 
-#     data_solicitacao =
-#     data_resultado = 
-#     resultado =
-#     id_historico_doenca = models.ForeignKey("Prontuario", null=True, blank=True, on_delete=models.SET_NULL)
-#     doenca =
-#     data_diagnostico =
-#     observacoes = 
+class Exame(Base):
+    id_consulta = models.ForeignKey(Consultas, null=True, on_delete=models.SET_NULL)
+    tipo_exame = models.CharField(max_length=100)
+    data_solicitacao = models.DateField((""), auto_now=False, auto_now_add=False)
+    data_resultado = models.DateField()
+    resultado = models.CharField()
+
+class Historico(Base):
+    id_paciente = models.ForeignKey(Paciente, null=True, on_delete=models.SET_NULL)
+    doenca = models.CharField(null=False)
+    data_diagnostico = models.DateField((""), auto_now=False, auto_now_add=False)
+    observacoes = models.CharField()
+
+
+ 
  
 

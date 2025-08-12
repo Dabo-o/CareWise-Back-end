@@ -34,7 +34,7 @@ def determinar_dpoc(row):
     atividade_fisica=row['atividade_fisica'],  
     )
 
-    return 1 if score >= 70 else 0
+    return 1 if score >= 58 else 0
 
 # Criar DataFrame e aplicar função
 df = pd.DataFrame(dpoc_data)
@@ -44,4 +44,4 @@ df["tem_dpoc"] = df.apply(determinar_dpoc, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_dpoc.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_dpoc.csv", index=False)

@@ -46,4 +46,4 @@ df["tem_doenca_ossea"] = df.apply(determinar_doenca_ossea, axis=1)
 print(df.head())
 
 # Salvar dataset
-df.to_csv("IA/dados/dados_ossea.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_ossea.csv", index=False)

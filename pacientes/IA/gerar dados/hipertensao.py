@@ -63,4 +63,4 @@ df["tem_hipertensao"] = df.apply(determinar_hipertensao, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_hipertensao.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_hipertensao.csv", index=False)

@@ -13,8 +13,8 @@ data = {
     "idade": np.random.randint(20, 90, n),
     "sexo": np.random.choice(["M", "F"], n),
     "hipertensao": np.random.randint(0, 2, n),
-    "pressao_sistolica": np.random.randint(90, 180, n),
-    "pressao_diastolica": np.random.randint(60, 120, n),
+    "pas": np.random.randint(90, 180, n),
+    "pad": np.random.randint(60, 120, n),
     "diabetes": np.random.randint(0, 2, n),
     "glicose": np.round(np.random.uniform(70, 200, n), 1),
     "uso_de_medicamentos": np.random.randint(0, 2, n),
@@ -27,15 +27,15 @@ data = {
     "potassio": np.round(np.random.uniform(3.0, 6.0, n), 1),
     "proteinuria": np.random.randint(0, 2, n),  # agora binário (0 = não, 1 = sim)
 }
-
+    
 # Função para determinar possível DRC
 def determinar_drc(row):
     score = calcular_pontuacao_drc(
         idade=row["idade"],
         sexo=row["sexo"],
         hipertensao=row["hipertensao"],
-        pressao_sistolica=row["pressao_sistolica"],
-        pressao_diastolica=row["pressao_diastolica"],
+        pas=row["pas"],
+        pad=row["pad"],
         diabetes=row["diabetes"],
         glicose=row["glicose"],
         uso_de_medicamentos=row["uso_de_medicamentos"],
@@ -59,4 +59,4 @@ df["tem_drc"] = df.apply(determinar_drc, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_drc.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_drc.csv", index=False)

@@ -44,4 +44,4 @@ df["tem_obesidade"] = df.apply(determinar_obesidade, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_obesidade.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_obesidade.csv", index=False)

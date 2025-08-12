@@ -18,7 +18,7 @@ cardio_data = {
     'diabetes': np.random.randint(0, 2, n),
     'atividade_fisica': np.random.randint(0, 2, n),
     'historico_familiar_cardiovascular': np.random.randint(0, 2, n),
-    'pressao_sistolica': np.random.normal(130, 20, n).round(1),  # pressão sistólica média
+    'pas': np.random.normal(130, 20, n).round(1),  # pressão sistólica média
     'colesterol_total': np.random.normal(200, 30, n).round(1),  # colesterol total médio
 }
 
@@ -34,11 +34,11 @@ def determinar_cardio(row):
         diabetes=row['diabetes'],
         atividade_fisica=row['atividade_fisica'],
         historico_familiar_cardiovascular=row['historico_familiar_cardiovascular'],
-        pressao_sistolica=row['pressao_sistolica'], 
+        pas=row['pas'], 
         colesterol_total=row['colesterol_total'] 
     )
     
-    return 1 if score >= 70 else 0
+    return 1 if score >= 50 else 0
 
 # Criar DataFrame e aplicar função
 df = pd.DataFrame(cardio_data)
@@ -48,4 +48,4 @@ df["tem_doenca_cardiovascular"] = df.apply(determinar_cardio, axis=1)
 print(df.head())
 
 # Salvar se quiser
-df.to_csv("IA/dados/dados_cardiovascular.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_cardiovascular.csv", index=False)

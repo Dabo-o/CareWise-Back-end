@@ -48,7 +48,7 @@ def calcular_pontuacao_diabetes(**kwargs):
         pontuacao += 3
 
     # Atividade física (sedentarismo)
-    if kwargs.get('atividade_fisica', 0) == 1.0:
+    if kwargs.get('atividade_fisica', 0) == 0.0:
         pontuacao += 3
 
     # Álcool (excesso)
@@ -110,7 +110,7 @@ def calcular_pontuacao_hipertensao(**kwargs):
         pontuacao += 3
 
     # Atividade física (sedentarismo)
-    if kwargs.get('atividade_fisica', 0) == 1.0:
+    if kwargs.get('atividade_fisica', 0) == 0.0:
         pontuacao += 3
 
     # Álcool (excesso)
@@ -147,14 +147,14 @@ def calcular_pontuacao_drc(**kwargs):
         pontuacao += 8
 
     # Pressão arterial sistólica
-    pas = kwargs.get('pressao_sistolica', 0)
+    pas = kwargs.get('pas', 0)
     if pas >= 160:
         pontuacao += 5
     elif 140 <= pas < 160:
         pontuacao += 3
 
     # Pressão arterial diastólica
-    pad = kwargs.get('pressao_diastolica', 0)
+    pad = kwargs.get('pad', 0)
     if pad >= 100:
         pontuacao += 5
     elif 90 <= pad < 100:
@@ -369,7 +369,7 @@ def calcular_pontuacao_obesidade(**kwargs):
 
     
     # Atividade física
-    if kwargs.get('atividade_fisica', 0) == 1.0:  # 1.0 = inativo
+    if kwargs.get('atividade_fisica', 0) == 0.0:  # 1.0 = inativo
         pontuacao += 10
     
     # Alimentação ruim
@@ -401,7 +401,7 @@ def calcular_pontuacao_osteoporose(**kwargs):
         pontuacao += 15
 
     # Atividade física (inatividade)
-    if kwargs.get('atividade_fisica', 0) == 1.0:
+    if kwargs.get('atividade_fisica', 0) == 0.0:
         pontuacao += 5
 
     # Baixo peso
@@ -477,15 +477,15 @@ def calcular_pontuacao_cardiovascular(**kwargs):
         pontuacao += 12
 
     # Atividade física (inatividade)
-    if kwargs.get('atividade_fisica', 0) == 1.0:
+    if kwargs.get('atividade_fisica', 0) == 0.0:
         pontuacao += 5
 
     # Histórico familiar
     if kwargs.get('historico_familiar_cardiovascular', 0) == 1.0:
         pontuacao += 8
 
-    # Pressão sistólica
-    pas = kwargs.get('pressao_sistolica', 0)
+    # Pressão sistólica pressao
+    pas = kwargs.get('pas', 0)
     if pas >= 160:
         pontuacao += 5
     elif 140 <= pas < 160:

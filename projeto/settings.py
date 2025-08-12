@@ -69,13 +69,17 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'projeto.wsgi.application'
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'CareWise',       # Nome do DB que você criou
+        'USER': 'postgres',            # Usuário do PostgreSQL
+        'PASSWORD': 'postgres',  # Senha definida na instalação
+        'HOST': 'localhost',           # Servidor (localhost se for local)
+        'PORT': '5432',                 # Porta padrão
     }
 }
-
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',

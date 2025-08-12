@@ -46,4 +46,4 @@ df["tem_asma"] = df.apply(determinar_asma, axis=1)
 print(df.head())
 
 # Salvar
-df.to_csv("IA/dados/dados_asma.csv", index=False)
+df.to_csv("pacientes/IA/dados/dados_asma.csv", index=False)

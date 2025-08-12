@@ -8,9 +8,9 @@ from rest_framework.parsers import MultiPartParser, FormParser
 
 from django.db.models import Avg, Q
 
-from .models import Paciente, Medico, Enfermeiro, Prontuario, AcaoUsuario
+from .models import Paciente, Medico, Enfermeiro, Prontuario, AcaoUsuario, Exame, Historico, Consultas
 from .serializers import (PacienteSerializer, MedicoSerializer, MedicoRegisterSerializer, EnfermeiroSerializer,
-                          ProntuarioSerializer, AcaoUsuarioSerializer
+                          ProntuarioSerializer, AcaoUsuarioSerializer, ExameSerializer, HistoricoSerializer, ConsultasSerializer
                           )
 
 from rest_framework.permissions import BasePermission
@@ -118,6 +118,21 @@ class ProntuarioViewSet(viewsets.ModelViewSet):
 class PacienteViewSet(viewsets.ModelViewSet):
     queryset = Paciente.objects.all()
     serializer_class = PacienteSerializer
+    permission_classes = (IsAuthenticated, )
+
+class ExameViewSet(viewsets.ModelViewSet):
+    queryset = Exame.objects.all()
+    serializer_class = ExameSerializer
+    permission_classes = (IsAuthenticated, )
+
+class HistoricoViewSet(viewsets.ModelViewSet):
+    queryset = Historico.objects.all()
+    serializer_class = HistoricoSerializer
+    permission_classes = (IsAuthenticated, )
+
+class ConsultasViewSet(viewsets.ModelViewSet):
+    queryset = Consultas.objects.all()
+    serializer_class = ConsultasSerializer
     permission_classes = (IsAuthenticated, )
     
 class AcaoUsuarioViewSet(viewsets.ReadOnlyModelViewSet):

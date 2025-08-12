@@ -38,11 +38,11 @@ MODELOS_INFO = {
     },
     "Doença Renal Crônica (DRC)": {
         "arquivo": "modelo_drc.pkl",
-        "features": ["idade", "sexo", "hipertensao", "pressao_sistolica", "pressao_diastolica", "diabetes", "glicose", "uso_de_medicamentos", "historico_familiar_renal", "tfge", "albuminuria", "creatinina", "ureia", "hemoglobina", "potassio", "proteinuria"]
+        "features": ["idade", "sexo", "hipertensao", "pas", "pad", "diabetes", "glicose", "uso_de_medicamentos", "historico_familiar_renal", "tfge", "albuminuria", "creatinina", "ureia", "hemoglobina", "potassio", "proteinuria"]
     },
     "Cardiovascular": {
         "arquivo": "modelo_cardiovascular.pkl",
-        "features": ["idade", "sexo", "fumante", "obeso", "colesterol_alto", "hipertensao", "diabetes", "atividade_fisica", "historico_familiar_cardiovascular", "pressao_sistolica", "colesterol_total"]
+        "features": ["idade", "sexo", "fumante", "obeso", "colesterol_alto", "hipertensao", "diabetes", "atividade_fisica", "historico_familiar_cardiovascular", "pas", "colesterol_total"]
     },
 }
 
@@ -83,13 +83,28 @@ def prever_todas_doencas(request):
         "sexo": paciente.sexo,
         "fumante": paciente.fumante,
         "atividade_fisica": paciente.atividade_fisica,
-        # adicione todos os campos fixos relevantes
+        "imc": paciente.imc,
+        "alcool": paciente.alcool,
+        "altura_m": paciente.altura_m,
+        "peso_kg": paciente.peso_kg,
+
+        "historico_familiar_diabetes": paciente.historico_familiar_diabetes,
+        "historico_familiar_hipertensao": paciente.historico_familiar_hipertensao,
+        "historico_familiar_asma": paciente.historico_familiar_asma,
+        "historico_familiar_osseo": paciente.historico_familiar_osseo,
+        "historico_familiar_obesidade": paciente.historico_familiar_obesidade,
+        "historico_familiar_renal": paciente.historico_familiar_renal,
+        "historico_familiar_cardiovascular": paciente.historico_familiar_cardiovascular,
+
+        "obeso": paciente.obeso,
+        "diabetes": paciente.diabetes,
+
     }
 
     dados_requisicao = request.data
 
     dados = {**dados_paciente, **dados_requisicao}
-    
+
     resultados = {}
     mensagens_log = []
 
